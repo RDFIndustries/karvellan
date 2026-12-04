@@ -1,6 +1,6 @@
 # Karvellan Manufacturing Protocol
 
-Karvellan is an open, federated manufacturing protocol in development by RDF Industries, Inc. It gives consumers, businesses, design tools, and AI agents a common way to find manufacturers, ask whether a part can be made, request quotes, and place orders.
+Karvellan is an open, federated manufacturing protocol in development by RDF Industries, Inc. It gives consumers, businesses, design tools, and AI agents a common way to find manufacturers through peer-to-peer discovery, then contact them directly to discuss a part, request quotes, and place orders.
 
 ## Direct relationships between buyers and manufacturers
 
@@ -10,20 +10,26 @@ Karvellan is designed to make a marketplace or broker optional. When buyers and 
 
 ## Federation and communication
 
-- **Public and private federations.** A public federation can help shops reach new buyers. A private federation can serve an approved supplier network. Shops choose which capabilities to advertise and who can see them.
-- **Peer-to-peer discovery.** Discovery peers share eligible capability information so a buyer's tool can find shops by criteria such as process, material, or part size.
-- **Direct, point-to-point communication.** Once a buyer selects a shop to contact, the buyer and that shop are the parties to the exchange. Requests for quotes, drawings, feedback, and orders are addressed to the chosen counterpart. A relay can carry a message when needed without becoming a party to the transaction.
+- **Peer-to-peer discovery.** Independently operated peers can verify, cache, and share eligible manufacturer profiles. A buyer's tool can search by advertised capabilities such as process, material, or part size. Public profiles can be replicated across peers, and shops can restrict other profiles to authorized networks or keep them private.
+- **Direct communication after discovery.** Once a buyer selects a shop, the buyer and shop exchange requests for quotes, drawings, feedback, and orders addressed to each other. Messages can travel directly between their systems or through an optional relay. The relay carries the exchange without becoming a party to the transaction.
+- **Private transaction data.** Drawings and other protected transaction content are shared with authorized recipients. Publishing a capability profile does not publish the shop's private records or a buyer's drawings.
+
+## Hybrid cryptography
+
+Karvellan's draft security profile combines classical and post-quantum cryptography. For protected transaction content, it specifies hybrid key establishment using X25519 and ML-KEM-768, with AES-256-GCM for authenticated payload encryption. This is designed to let intermediaries relay protected payloads as ciphertext.
+
+For resources and messages that require hybrid authentication, both an Ed25519 signature and an ML-DSA-65 signature must validate over the same protected content and signing context. A verified signature identifies a signer and protects message integrity. The protocol also checks whether that signer has authority for the action.
 
 ## Example workflow
 
 1. A buyer's design tool discovers shops that can laser-cut a small batch of aluminum mounting plates.
 2. The buyer sends a request for quote (RFQ) to selected shops, referencing a specific drawing revision and sharing the drawing with those shops.
 3. One shop quotes the requested revision. Another suggests enlarging a slot to improve manufacturability. If the buyer revises the drawing, the original quote still refers to the earlier revision.
-4. The buyer chooses a shop and places the order directly against the agreed quote and drawing revision.
+4. The buyer chooses a shop and places the order directly against the agreed quote and drawing revision. The shop can acknowledge receipt, accept the order, and authorize production as separate steps.
 
 ## Project status
 
-The specification is in development. The first reference implementation is planned to demonstrate a buyer discovering a shop, sending a revision-specific RFQ, and receiving a quote or a request for a design change.
+The specification is in development. A local simulation exercises discovery, a revision-specific RFQ and quote, and an order through receipt, acceptance, and production release. Signed conformance examples exercise the hybrid signature and exact-reference rules. Live peer networking and end-to-end encryption interoperability remain under development.
 
 ## Get involved
 
