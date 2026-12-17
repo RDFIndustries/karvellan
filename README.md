@@ -29,7 +29,11 @@ For resources and messages that require hybrid authentication, both an Ed25519 s
 
 ## Project status
 
-The specification is in development. A local simulation exercises discovery, a revision-specific RFQ and quote, and an order through receipt, acceptance, and production release. Signed conformance examples exercise the hybrid signature and exact-reference rules. Live peer networking and end-to-end encryption interoperability remain under development.
+**Draft 0.1 is in development.** The working specification describes how a buyer and a manufacturer can move from discovery to a quote, an order, production release, and transfer of the finished parts. It distinguishes acknowledging an order from accepting it and authorizing production.
+
+Local simulations have exercised parts of that workflow using synthetic orders. Python and Node.js test programs have exchanged signed records and encrypted files. Other tests have checked what happens when a discovery service goes offline, an order response is lost, or a checkpoint update is interrupted.
+
+Work remains on manufacturing requirements, scheduling, subcontracting, and recovery when too few checkpoint witnesses are available. The specification and conformance materials have not been released. Independent security review and interoperability testing with external implementations are still pending.
 
 ## Get involved
 
